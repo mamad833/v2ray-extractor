@@ -277,13 +277,17 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
 
                         // تب‌بار برای سوئیچ بین حالت آنلاین و حالت کپی مستقیم
                         Container(
+                          padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             color: AppTheme.surfaceCard,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: AppTheme.border),
                           ),
                           child: TabBar(
                             controller: _tabController,
+                            dividerColor: Colors.transparent,
+                            dividerHeight: 0,
+                            splashBorderRadius: BorderRadius.circular(10),
                             indicatorSize: TabBarIndicatorSize.tab,
                             indicator: BoxDecoration(
                               color: AppTheme.primary,
