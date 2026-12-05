@@ -84,34 +84,35 @@ class V2RayConfig {
   /// ایجاد شیء از روی رشته خام لینک
   factory V2RayConfig.fromRaw(String raw, {String? messageId, DateTime? date}) {
     final trimmed = raw.trim();
+    final lower = trimmed.toLowerCase();
     V2RayProtocol protocol = V2RayProtocol.unknown;
     String name = 'Unknown Config';
 
-    if (trimmed.startsWith('vmess://')) {
+    if (lower.startsWith('vmess://')) {
       protocol = V2RayProtocol.vmess;
       name = _parseVmessName(trimmed);
-    } else if (trimmed.startsWith('vless://')) {
+    } else if (lower.startsWith('vless://')) {
       protocol = V2RayProtocol.vless;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('trojan://')) {
+    } else if (lower.startsWith('trojan://')) {
       protocol = V2RayProtocol.trojan;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('ss://')) {
+    } else if (lower.startsWith('ss://')) {
       protocol = V2RayProtocol.shadowsocks;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('ssr://')) {
+    } else if (lower.startsWith('ssr://')) {
       protocol = V2RayProtocol.shadowsocksR;
       name = _parseSsrName(trimmed);
-    } else if (trimmed.startsWith('hy2://') || trimmed.startsWith('hysteria2://')) {
+    } else if (lower.startsWith('hy2://') || lower.startsWith('hysteria2://')) {
       protocol = V2RayProtocol.hysteria2;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('hysteria://')) {
+    } else if (lower.startsWith('hysteria://')) {
       protocol = V2RayProtocol.hysteria;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('tuic://')) {
+    } else if (lower.startsWith('tuic://')) {
       protocol = V2RayProtocol.tuic;
       name = _parseUriFragment(trimmed);
-    } else if (trimmed.startsWith('wireguard://') || trimmed.startsWith('wg://')) {
+    } else if (lower.startsWith('wireguard://') || lower.startsWith('wg://')) {
       protocol = V2RayProtocol.wireguard;
       name = _parseUriFragment(trimmed);
     }

@@ -1,0 +1,13 @@
+{
+  "name": "v2ray-extractor-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graphical E2E test suite for V2Ray Telegram Web Extractor",
+  "scripts": {
+    "test:e2e": "node run_e2e.js",
+    "test:e2e:headless": "HEADLESS=1 node run_e2e.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

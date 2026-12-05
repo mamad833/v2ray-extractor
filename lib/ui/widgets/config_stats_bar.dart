@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../models/extraction_result.dart';
 import '../../models/v2ray_config.dart';
 import '../../theme/app_theme.dart';
+import 'protocol_filter_bar.dart';
 
 class ConfigStatsBar extends StatelessWidget {
   final ExtractionResult result;
@@ -9,6 +10,7 @@ class ConfigStatsBar extends StatelessWidget {
   final ValueChanged<V2RayProtocol?> onFilterChanged;
   final VoidCallback onDownloadTxt;
   final VoidCallback onCopyAll;
+  final bool showFilters;
 
   const ConfigStatsBar({
     super.key,
@@ -17,11 +19,11 @@ class ConfigStatsBar extends StatelessWidget {
     required this.onFilterChanged,
     required this.onDownloadTxt,
     required this.onCopyAll,
+    this.showFilters = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final stats = result.protocolStats;
     final isMobile = MediaQuery.sizeOf(context).width < 600;
 
     return Card(
@@ -87,7 +89,7 @@ class ConfigStatsBar extends StatelessWidget {
             ),
             const Divider(color: AppTheme.border, height: 24),
 
-            // دکمه‌های عملیاتی (به صورت ستونی در موبایل و سطری در دسکتاپ)
+            // دکمه‌های عملیاتی
             if (isMobile) ...[
               ElevatedButton.icon(
                 onPressed: onDownloadTxt,
@@ -108,15 +110,16 @@ class ConfigStatsBar extends StatelessWidget {
                 label: const Text('کپی همه کانفیگ‌ها'),
               ),
             ] else ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 10,
+                runSpacing: 10,
                 children: [
                   OutlinedButton.icon(
                     onPressed: onCopyAll,
                     icon: const Icon(Icons.copy_all_rounded, size: 18),
                     label: const Text('کپی همه کانفیگ‌ها'),
                   ),
-                  const SizedBox(width: 10),
                   ElevatedButton.icon(
                     onPressed: onDownloadTxt,
                     style: ElevatedButton.styleFrom(
@@ -128,103 +131,16 @@ class ConfigStatsBar extends StatelessWidget {
                 ],
               ),
             ],
-            const SizedBox(height: 14),
 
-            // چیپ‌های فیلتر بر اساس پروتکل (با اسکرول افقی نرم)
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              child: Row(
-                children: [
-                  _buildFilterPill(
-                    label: 'همه (${result.totalConfigs})',
-                    isSelected: selectedFilter == null,
-                    isMobile: isMobile,
-                    onTap: () => onFilterChanged(null),
-                  ),
-                  const SizedBox(width: 8),
-                  ...stats.entries.map((entry) {
-                    final protocol = entry.key;
-                    final count = entry.value;
-                    final isSelected = selectedFilter == protocol;
-
-                    final dummyConfig = V2RayConfig(
-                      raw: '',
-                      protocol: protocol,
-                      name: '',
-                    );
-
-                    return Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: _buildFilterPill(
-                        label: '${dummyConfig.protocolLabel} ($count)',
-                        dotColor: Color(dummyConfig.protocolColorValue),
-                        isSelected: isSelected,
-                        isMobile: isMobile,
-                        onTap: () => onFilterChanged(isSelected ? null : protocol),
-                      ),
-                    );
-                  }),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFilterPill({
-    required String label,
-    Color? dotColor,
-    required bool isSelected,
-    required bool isMobile,
-    required VoidCallback onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 11 : 13,
-            vertical: 8,
-          ),
-          decoration: BoxDecoration(
-            color: isSelected ? AppTheme.primary.withOpacity(0.18) : AppTheme.surface,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: isSelected ? AppTheme.primary : AppTheme.border,
-              width: isSelected ? 1.4 : 1,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (dotColor != null) ...[
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: dotColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Vazirmatn',
-                  fontSize: isMobile ? 12 : 13,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                  color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
-                ),
+            if (showFilters) ...[
+              const SizedBox(height: 14),
+              ProtocolFilterBar(
+                result: result,
+                selectedFilter: selectedFilter,
+                onFilterChanged: onFilterChanged,
               ),
             ],
-          ),
+          ],
         ),
       ),
     );

@@ -21,3 +21,9 @@ build/*
 .DS_Store
 Thumbs.db
 *.log
+
+# E2E Test Artifacts
+e2e/node_modules/
+e2e/screenshots/
+e2e/downloads/
+e2e/report.html
