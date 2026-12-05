@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "echo Using prebuilt Flutter web output",
+  "outputDirectory": "build/web",
+  "rewrites": [
+    {
+      "source": "/proxy",
+      "destination": "/api/proxy"
+    }
+  ]
+}

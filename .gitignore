@@ -1,0 +1,23 @@
+# Dart & Flutter
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Build outputs (keep build/web for zero-config Vercel deployment)
+build/*
+!build/web/
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+*.log
