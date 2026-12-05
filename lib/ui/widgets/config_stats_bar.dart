@@ -136,16 +136,13 @@ class ConfigStatsBar extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               child: Row(
                 children: [
-                  FilterChip(
-                    visualDensity: VisualDensity.compact,
-                    label: Text(
-                      'همه (${result.totalConfigs})',
-                      style: TextStyle(fontSize: isMobile ? 11 : 12),
-                    ),
-                    selected: selectedFilter == null,
-                    onSelected: (_) => onFilterChanged(null),
+                  _buildFilterPill(
+                    label: 'همه (${result.totalConfigs})',
+                    isSelected: selectedFilter == null,
+                    isMobile: isMobile,
+                    onTap: () => onFilterChanged(null),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
                   ...stats.entries.map((entry) {
                     final protocol = entry.key;
                     final count = entry.value;
@@ -158,19 +155,13 @@ class ConfigStatsBar extends StatelessWidget {
                     );
 
                     return Padding(
-                      padding: const EdgeInsets.only(left: 6.0),
-                      child: FilterChip(
-                        visualDensity: VisualDensity.compact,
-                        avatar: CircleAvatar(
-                          backgroundColor: Color(dummyConfig.protocolColorValue),
-                          radius: 4,
-                        ),
-                        label: Text(
-                          '${dummyConfig.protocolLabel} ($count)',
-                          style: TextStyle(fontSize: isMobile ? 11 : 12),
-                        ),
-                        selected: isSelected,
-                        onSelected: (_) => onFilterChanged(isSelected ? null : protocol),
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: _buildFilterPill(
+                        label: '${dummyConfig.protocolLabel} ($count)',
+                        dotColor: Color(dummyConfig.protocolColorValue),
+                        isSelected: isSelected,
+                        isMobile: isMobile,
+                        onTap: () => onFilterChanged(isSelected ? null : protocol),
                       ),
                     );
                   }),
@@ -178,6 +169,62 @@ class ConfigStatsBar extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFilterPill({
+    required String label,
+    Color? dotColor,
+    required bool isSelected,
+    required bool isMobile,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 11 : 13,
+            vertical: 8,
+          ),
+          decoration: BoxDecoration(
+            color: isSelected ? AppTheme.primary.withOpacity(0.18) : AppTheme.surface,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isSelected ? AppTheme.primary : AppTheme.border,
+              width: isSelected ? 1.4 : 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (dotColor != null) ...[
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: dotColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: 'Vazirmatn',
+                  fontSize: isMobile ? 12 : 13,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                  color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

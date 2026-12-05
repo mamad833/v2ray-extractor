@@ -85,11 +85,24 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: surfaceCard,
         selectedColor: primary.withOpacity(0.2),
-        labelStyle: const TextStyle(color: textPrimary, fontSize: 13),
-        secondaryLabelStyle: const TextStyle(color: primary, fontWeight: FontWeight.bold),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+        labelStyle: const TextStyle(
+          fontFamily: 'Vazirmatn',
+          color: textPrimary,
+          fontSize: 13,
+          height: 1.4,
+        ),
+        secondaryLabelStyle: const TextStyle(
+          fontFamily: 'Vazirmatn',
+          color: primary,
+          fontWeight: FontWeight.bold,
+          fontSize: 13,
+          height: 1.4,
+        ),
         side: const BorderSide(color: border),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(10),
         ),
       ),
     );

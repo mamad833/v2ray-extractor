@@ -72,28 +72,31 @@ class ChannelInputSection extends StatelessWidget {
             const SizedBox(height: 18),
 
             // فیلد ورودی آیدی چنل
-            TextField(
-              controller: controller,
-              enabled: !isLoading,
-              textDirection: TextDirection.ltr,
-              decoration: InputDecoration(
-                hintText: 'e.g. @v2ray_configs or t.me/s/my_channel',
-                prefixIcon: const Icon(Icons.alternate_email_rounded, color: AppTheme.textSecondary, size: 20),
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 14 : 20,
-                  vertical: isMobile ? 12 : 16,
-                ),
-                suffixIcon: controller.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear, size: 18, color: AppTheme.textSecondary),
-                        onPressed: () {
-                          controller.clear();
-                        },
-                      )
-                    : null,
-              ),
-              onSubmitted: (_) {
-                if (!isLoading) onSubmit();
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                return TextField(
+                  controller: controller,
+                  enabled: !isLoading,
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(
+                    hintText: 'e.g. @v2ray_configs or t.me/s/my_channel',
+                    prefixIcon: const Icon(Icons.alternate_email_rounded, color: AppTheme.textSecondary, size: 20),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 14 : 20,
+                      vertical: isMobile ? 12 : 16,
+                    ),
+                    suffixIcon: value.text.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear, size: 18, color: AppTheme.textSecondary),
+                            onPressed: isLoading ? null : () => controller.clear(),
+                          )
+                        : null,
+                  ),
+                  onSubmitted: (_) {
+                    if (!isLoading) onSubmit();
+                  },
+                );
               },
             ),
             const SizedBox(height: 16),
@@ -107,25 +110,58 @@ class ChannelInputSection extends StatelessWidget {
                 const Text(
                   'تعداد پیام‌ها:',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: AppTheme.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 ...[20, 50, 100, 150].map((count) {
                   final isSelected = selectedMessageCount == count;
-                  return ChoiceChip(
-                    visualDensity: VisualDensity.compact,
-                    label: Text(
-                      '$count پیام',
-                      style: TextStyle(fontSize: isMobile ? 11 : 12),
+                  return Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: isLoading ? null : () => onMessageCountChanged(count),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isMobile ? 12 : 14,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppTheme.primary.withOpacity(0.18)
+                              : AppTheme.surface,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isSelected ? AppTheme.primary : AppTheme.border,
+                            width: isSelected ? 1.4 : 1,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isSelected) ...[
+                              const Icon(
+                                Icons.check_rounded,
+                                size: 15,
+                                color: AppTheme.primary,
+                              ),
+                              const SizedBox(width: 5),
+                            ],
+                            Text(
+                              '$count پیام',
+                              style: TextStyle(
+                                fontFamily: 'Vazirmatn',
+                                fontSize: isMobile ? 12 : 13,
+                                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    selected: isSelected,
-                    onSelected: isLoading
-                        ? null
-                        : (_) {
-                            onMessageCountChanged(count);
-                          },
                   );
                 }),
               ],
